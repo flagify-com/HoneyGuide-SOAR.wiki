@@ -129,6 +129,20 @@ Tips：一个租户可能会有多个集群（多个SOAR），默认创建1个�
 ## HoneyGuide日志查看：
 tee -a /var/log/hg/install.log
 
+## K8S安装过程中日志：
+
+执行命令`tail -f /var/log/message`查看日志：
+
+```
+Jan  8 15:07:20 centos registry: time="2025-01-08T15:07:20.050903438+08:00" level=info msg="response completed" go.version=go1.11.2 http.request.host=dockerhub.kubekey.local http.request.id=2aa8df2b-4ecd-48f4-abb7-6975f9ee97ea http.request.method=GET http.request.remoteaddr="192.168.201.102:54122" http.request.uri="/v2/kubesphereio/coredns/blobs/sha256:6e1b7c06e42d029dfc534a04575d8e5fbf5044f5030c39b0b1c1aa9e2f8dd76d" http.request.useragent="docker/20.10.8 go/go1.16.6 git-commit/75249d8 kernel/3.10.0-1160.45.1.el7.x86_64 os/linux arch/amd64 UpstreamClient(Docker-Client/20.10.8 \(linux\))" http.response.contenttype="application/octet-stream" http.response.duration=377.173758ms http.response.status=200 http.response.written=13458226
+Jan  8 15:07:20 centos registry: 192.168.201.102 - - [08/Jan/2025:15:07:19 +0800] "GET /v2/kubesphereio/coredns/blobs/sha256:6e1b7c06e42d029dfc534a04575d8e5fbf5044f5030c39b0b1c1aa9e2f8dd76d HTTP/1.1" 200 13458226 "" "docker/20.10.8 go/go1.16.6 git-commit/75249d8 kernel/3.10.0-1160.45.1.el7.x86_64 os/linux arch/amd64 UpstreamClient(Docker-Client/20.10.8 \\(linux\\))"
+Jan  8 15:07:20 centos registry: time="2025-01-08T15:07:20.053113361+08:00" level=info msg="response completed" go.version=go1.11.2 http.request.host=dockerhub.kubekey.local http.request.id=145571bb-dff8-4b12-8ad2-ef9609d96c2e http.request.method=GET http.request.remoteaddr="192.168.201.101:41742" http.request.uri="/v2/kubesphereio/kube-controller-manager/blobs/sha256:8b999a51abfbcc06a4e2efae29ad8b217f980373bba3de3d75e37ec8b0e2a0a6" http.request.useragent="docker/20.10.8 go/go1.16.6 git-commit/75249d8 kernel/3.10.0-1160.45.1.el7.x86_64 os/linux arch/amd64 UpstreamClient(Docker-Client/20.10.8 \(linux\))" http.response.contenttype="application/octet-stream" http.response.duration=748.329412ms http.response.status=200 http.response.written=28718930
+Jan  8 15:07:20 centos registry: 192.168.201.101 - - [08/Jan/2025:15:07:19 +0800] "GET /v2/kubesphereio/kube-controller-manager/blobs/sha256:8b999a51abfbcc06a4e2efae29ad8b217f980373bba3de3d75e37ec8b0e2a0a6 HTTP/1.1" 200 28718930 "" "docker/20.10.8 go/go1.16.6 git-commit/75249d8 kernel/3.10.0-1160.45.1.el7.x86_64 os/linux arch/amd64 UpstreamClient(Docker-Client/20.10.8 \\(linux\\))"
+```
+
+![image](https://github.com/user-attachments/assets/ce78f491-296e-4652-af69-cdbe47ad4586)
+
+
 ## K8S中查看pod日志
 
 kubectl logs -f $(kubectl get pod -n hg-host-k8s|grep hg-install|grep -i running|awk '{print $1}') -n hg-host-k8s
@@ -138,6 +152,7 @@ kubectl logs -f $(kubectl get pod -n hg-host-k8s|grep hg-install|grep -i running
 
 192.168.200.13的ansible脚本会通过scp将安装文件拷贝到K8S服务器master主机：192.168.200.100:/opt/hg_deploy。然后执行安装。
 K8S安装时ansible配置文件在192.168.200.100:/opt/shakespeare/k8s_env/config/ansible_hosts.yaml
+
 
 # 七：遇到过的错误
 
