@@ -13,3 +13,4 @@ Wiki主要内容包括：
 - 其他
 
 [安装文件夹测试](installation/installation_main)
+[多租户K8S版](installation/installation_multi_tenant_k8s.md)
