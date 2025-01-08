@@ -76,3 +76,15 @@ ssh root@192.168.201.102
 
 然后在节点中勾选此前创建的3个服务器节点（100，101，102）。
 ![image](https://github.com/user-attachments/assets/36076c3f-c379-4244-a81e-8a3e98f212c4)
+
+
+## 新建一个租户
+
+通过菜单Home/租户平台/租户管理创建一个新的租户：租户3
+
+- 192.168.201.100
+
+![image](https://github.com/user-attachments/assets/1cb66e9b-9d04-4eae-98aa-f53cf0794eca)
+
+![image](https://github.com/user-attachments/assets/f9b3f70d-a42c-48a9-866e-6eaf6fa6b4e8)
+
