@@ -137,6 +137,7 @@ kubectl logs -f $(kubectl get pod -n hg-host-k8s|grep hg-install|grep -i running
 # 六、补充信息
 
 192.168.200.13的ansible脚本会通过scp将安装文件拷贝到K8S服务器master主机：192.168.200.100:/opt/hg_deploy。然后执行安装。
+K8S安装时ansible配置文件在192.168.200.100:/opt/shakespeare/k8s_env/config/ansible_hosts.yaml
 
 # 七：遇到过的错误
 
@@ -152,7 +153,8 @@ client: etcd cluster is unavailable or misconfigured;
 error #0: dial tcp 192.168.201.100:2379: connect: connection refused; 
 error #1: dial tcp 192.168.201.101:2379: connect: connection refused
 error #0: dial tcp 192.168.201.100:2379: connect: connection refused
-error #1: dial tcp 192.168.201.101:2379: connect: connection refused: Process exited with status 1
-n12:32:13 CST retry: 
+error #1: dial tcp 192.168.201.101:2379: connect: connection refused: 
+Process exited with status 1
+12:32:13 CST retry: 
 
 ```
