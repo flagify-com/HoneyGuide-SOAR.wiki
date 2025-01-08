@@ -153,7 +153,7 @@ kubectl logs -f $(kubectl get pod -n hg-host-k8s|grep hg-install|grep -i running
 192.168.200.13的ansible脚本会通过scp将安装文件拷贝到K8S服务器master主机：192.168.200.100:/opt/hg_deploy。然后执行安装。
 K8S安装时ansible配置文件在192.168.200.100:/opt/shakespeare/k8s_env/config/ansible_hosts.yaml
 docker load -i /opt/hg_deploy/3.27.13.1/shakespeare_3.27.13.1/images/shakespeare-***.tar.gz 表示已经开始在导入镜像了，K8S已经OK。
-
+docker push dockerhub.kubekey.local/honeyguide/shakespeare-**:3.27.13.1_*** 时候挺漫长了，耐心等待
 
 # 七：遇到过的错误
 
