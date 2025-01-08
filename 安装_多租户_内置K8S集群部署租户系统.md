@@ -147,8 +147,10 @@ Jan  8 15:07:20 centos registry: 192.168.201.101 - - [08/Jan/2025:15:07:19 +0800
 
 ## K8S中查看pod日志
 
-kubectl logs -f $(kubectl get pod -n hg-host-k8s|grep hg-install|grep -i running|awk '{print $1}') -n hg-host-k8s
-
+```bash
+k8s_namespace="hg-tenant3cluster1"
+kubectl logs -f $(kubectl get pod -n "$k8s_namespace" | grep hg-install | grep -i running | awk '{print $1}') -n "$k8s_namespace"
+```
 
 # 六、补充信息
 
