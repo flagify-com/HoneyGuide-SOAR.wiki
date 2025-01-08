@@ -82,8 +82,6 @@ ssh root@192.168.201.102
 
 平台类型，选择：【节点】（除非客户提供K8S集群，否则默认都是节点类型，意思是HoneyGuide服务自己去节点服务器上安装部署基础服务，包括K8S）
 
-![image](https://github.com/user-attachments/assets/60af8d81-f84d-435e-a08c-3f29473e98d2)
-
 然后在节点中勾选此前创建的3个服务器节点（100，101，102）。
 
 ![image](https://github.com/user-attachments/assets/36076c3f-c379-4244-a81e-8a3e98f212c4)
