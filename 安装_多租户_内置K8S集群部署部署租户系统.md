@@ -102,5 +102,11 @@ Tips：一个租户可能会有多个集群（多个SOAR），默认创建1个�
 
 # 四、启动部署
 
+点击【部署】按钮，启动租户环境部署。
+![image](https://github.com/user-attachments/assets/0ee03b76-858e-4a33-b174-0dcca37c5f1b)
+
+点击【查看部署执行】按钮，查看部署剧本的执行过程
+![image](https://github.com/user-attachments/assets/6a774be0-3c12-487d-9598-2be7283a0a7f)
+
 # 五、部署过程
 
