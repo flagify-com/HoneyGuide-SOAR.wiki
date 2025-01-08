@@ -145,9 +145,10 @@ Jan  8 15:07:20 centos registry: 192.168.201.101 - - [08/Jan/2025:15:07:19 +0800
 ![image](https://github.com/user-attachments/assets/ce78f491-296e-4652-af69-cdbe47ad4586)
 
 
-## K8S中查看pod日志
+## 通过K8S中查看HoneyGuide安装日志
 
 ```bash
+# 先设置正确的namespace
 k8s_namespace="hg-tenant3cluster1"
 kubectl logs -f $(kubectl get pod -n "$k8s_namespace" | grep hg-install | grep -i running | awk '{print $1}') -n "$k8s_namespace"
 ```
