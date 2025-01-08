@@ -88,6 +88,17 @@ ssh root@192.168.201.102
 
 ![image](https://github.com/user-attachments/assets/f9b3f70d-a42c-48a9-866e-6eaf6fa6b4e8)
 
+## 新建租户集群
+
+鼠标选中租户，在右侧点击新建，创建租户的集群。
+
+![image](https://github.com/user-attachments/assets/c1773c0e-d8eb-41a3-873d-14b302783d9e)
+
+部署版本：选择之前创建的租户安装包版本
+部署类型：选择K8S部署
+部署平台：选择之前创建的：广州部署平台1
+
+Tips：一个租户可能会有多个集群（多个SOAR），默认创建1个就够用了。
 
 # 四、启动部署
 
