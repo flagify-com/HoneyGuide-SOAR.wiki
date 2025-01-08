@@ -4,7 +4,7 @@
 * [首页](Home)
 
 ## 安装部署
-* [多租户版本安装](installation/installation_multi_tenant.md)
+* [多租户版本安装](installation/installation_multi_tenant)
 
 ## 功能使用
 
