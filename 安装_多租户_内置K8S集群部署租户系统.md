@@ -1,7 +1,6 @@
 # 一、前提背景
 
 我们假定您已经通过主机安装包，完成了租户管理系统的安装部署（如果没有，请访问[使用主机安装模式署租户管理系统](安装_多租户_管理系统_主机安装包)）。现在进入租户部署环节。
-注意：该部署模式下，不需要客户提供K8S集群，本安装包自己会安装一个K8S集群。
 
 ![image](https://github.com/user-attachments/assets/a3989d9f-e85e-43e1-a99b-7d1bdbf0120a)
 
@@ -125,20 +124,10 @@ Tips：一个租户可能会有多个集群（多个SOAR），默认创建1个�
 
 # 五、部署过程
 关注三个节点服务器上的ansible进程。
-
-## HoneyGuide日志查看：
+日志查看：
 tee -a /var/log/hg/install.log
 
-## K8S中查看pod日志
-
-kubectl logs -f $(kubectl get pod -n hg-host-k8s|grep hg-install|grep -i running|awk '{print $1}') -n hg-host-k8s
-
-
-# 六、补充信息
-
-192.168.200.13的ansible脚本会通过scp将安装文件拷贝到K8S服务器master主机：192.168.200.100:/opt/hg_deploy。然后执行安装。
-
-# 七：遇到过的错误
+# 六：遇到过的错误
 
 ```
 etcd health check failed: Failed to exec command: sudo -E /bin/bash -c \"export ETCDCTL_API=2;
@@ -148,11 +137,12 @@ export ETCDCTL_CA_FILE='/etc/ssl/etcd/ssl/ca.pem';
 /usr/local/bin/etcdctl --endpoints=https://192.168.201.100:2379,
 https://192.168.201.101:2379 cluster-health | grep -q 'cluster is healthy'
 Error:  
-client: etcd cluster is unavailable or misconfigured; 
-error #0: dial tcp 192.168.201.100:2379: connect: connection refused; 
+client: etcd cluster is unavailable or misconfigured
+error #0: dial tcp 192.168.201.100:2379: connect: connection refused
 error #1: dial tcp 192.168.201.101:2379: connect: connection refused
 error #0: dial tcp 192.168.201.100:2379: connect: connection refused
-error #1: dial tcp 192.168.201.101:2379: connect: connection refused: Process exited with status 1
-n12:32:13 CST retry: 
+error #1: dial tcp 192.168.201.101:2379: connect: connection refused: 
+Process exited with status 1
+12:32:13 CST retry: 
 
 ```
