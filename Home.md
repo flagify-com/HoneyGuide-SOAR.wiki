@@ -11,3 +11,5 @@ Wiki主要内容包括：
 - 常见问题
 - 版本更新
 - 其他
+
+[安装文件夹测试](installation/installation_main)
