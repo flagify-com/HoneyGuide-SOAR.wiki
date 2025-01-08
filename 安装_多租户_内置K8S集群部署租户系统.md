@@ -125,10 +125,20 @@ Tips：一个租户可能会有多个集群（多个SOAR），默认创建1个�
 
 # 五、部署过程
 关注三个节点服务器上的ansible进程。
-日志查看：
+
+## HoneyGuide日志查看：
 tee -a /var/log/hg/install.log
 
-# 六：遇到过的错误
+## K8S中查看pod日志
+
+kubectl logs -f $(kubectl get pod -n hg-host-k8s|grep hg-install|grep -i running|awk '{print $1}') -n hg-host-k8s
+
+
+# 六、补充信息
+
+192.168.200.13的ansible脚本会通过scp将安装文件拷贝到K8S服务器master主机：192.168.200.100:/opt/hg_deploy。然后执行安装。
+
+# 七：遇到过的错误
 
 ```
 etcd health check failed: Failed to exec command: sudo -E /bin/bash -c \"export ETCDCTL_API=2;export ETCDCTL_CERT_FILE='/etc/ssl/etcd/ssl/admin-server101.pem';export ETCDCTL_KEY_FILE='/etc/ssl/etcd/ssl/admin-server101-key.pem';export ETCDCTL_CA_FILE='/etc/ssl/etcd/ssl/ca.pem';
