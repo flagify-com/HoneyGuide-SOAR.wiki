@@ -113,3 +113,16 @@ Tips：一个租户可能会有多个集群（多个SOAR），默认创建1个�
 日志查看：
 tee -a /var/log/hg/install.log
 
+# 六：遇到过的错误
+
+```
+etcd health check failed: Failed to exec command: sudo -E /bin/bash -c \"export ETCDCTL_API=2;export ETCDCTL_CERT_FILE='/etc/ssl/etcd/ssl/admin-server101.pem';export ETCDCTL_KEY_FILE='/etc/ssl/etcd/ssl/admin-server101-key.pem';export ETCDCTL_CA_FILE='/etc/ssl/etcd/ssl/ca.pem';
+/usr/local/bin/etcdctl --endpoints=https://192.168.201.100:2379,https://192.168.201.101:2379 cluster-health | grep -q 'cluster is healthy'
+Error:  
+client: etcd cluster is unavailable or misconfigured; error #0: dial tcp 192.168.201.100:2379: connect: connection refused; 
+error #1: dial tcp 192.168.201.101:2379: connect: connection refused
+error #0: dial tcp 192.168.201.100:2379: connect: connection refused
+error #1: dial tcp 192.168.201.101:2379: connect: connection refused: Process exited with status 1
+n12:32:13 CST retry: 
+
+```
