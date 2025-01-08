@@ -12,5 +12,5 @@ Wiki主要内容包括：
 - 版本更新
 - 其他
 
-[多租户安装](installation_multi_tenant.md)
+[多租户安装](installation_multi_tenant)
 
