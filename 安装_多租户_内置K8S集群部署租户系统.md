@@ -174,3 +174,13 @@ Process exited with status 1
 12:32:13 CST retry: 
 
 ```
+
+K8S master /var/log/message
+
+```
+Jan  8 15:54:11 server100 etcd: read-only range request "key:\"/registry/health\" " with result "range_response_count:0 size:5" took too long (222.86325ms) to execute
+Jan  8 15:54:11 server100 etcd: read-only range request "key:\"/registry/health\" " with result "range_response_count:0 size:5" took too long (219.783166ms) to execute
+Jan  8 15:54:15 server100 etcd: read-only range request "key:\"/registry/leases/kube-system/kube-scheduler\" " with result "range_response_count:1 size:482" took too long (921.267393ms) to execute
+Jan  8 15:54:15 server100 etcd: read-only range request "key:\"/registry/health\" " with result "range_response_count:0 size:5" took too long (523.043227ms) to execute
+Jan  8 15:54:15 server100 etcd: read-only range request "key:\"/registry/health\" " with result "range_response_count:0 size:5" took too long (445.873066ms) to execute
+```
