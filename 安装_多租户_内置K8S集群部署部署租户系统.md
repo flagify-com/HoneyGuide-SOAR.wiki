@@ -58,3 +58,21 @@ ssh root@192.168.201.102
 - 安装目录
 - 硬件配置
 
+## 租户安装包版本
+
+通过菜单：Home/租户平台/基础配置，创建一个版本。
+
+![image](https://github.com/user-attachments/assets/311ce38d-54e1-46bc-a6d6-bcbb73e15a65)
+
+上传正确的租户部署安装包（k8s版本）和License
+
+![image](https://github.com/user-attachments/assets/3704eb52-b6e8-43ed-81cc-0d2f0c45d6a4)
+
+## 新建一个部署平台
+
+平台了类型，选择：【节点】
+
+![image](https://github.com/user-attachments/assets/60af8d81-f84d-435e-a08c-3f29473e98d2)
+
+然后在节点中勾选此前创建的3个服务器节点（100，101，102）。
+![image](https://github.com/user-attachments/assets/36076c3f-c379-4244-a81e-8a3e98f212c4)
