@@ -18,6 +18,8 @@
 
 ```bash
 ssh-keygen
+#Generating public/private rsa key pair.
+#Enter file in which to save the key (/root/.ssh/id_rsa): 回车
 ```
 
 然后下载192.168.201.13上的：/root/.ssh/id_rsa到工程师本地电脑中，建议命名为：id_rsa_201_13
@@ -25,9 +27,9 @@ ssh-keygen
 ## 配置192.168.201.13免密登录节点服务器
 ```bash
 # 设置
-ssh-copyid root@192.168.201.100
-ssh-copyid root@192.168.201.101
-ssh-copyid root@192.168.201.102
+ssh-copy-id root@192.168.201.100
+ssh-copy-id root@192.168.201.101
+ssh-copy-id root@192.168.201.102
 
 # 验证
 ssh root@192.168.201.100
