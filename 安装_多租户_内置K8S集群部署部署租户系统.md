@@ -37,4 +37,24 @@ ssh root@192.168.201.101
 ssh root@192.168.201.102
 ```
 
+# 部署配置
+
+## 创建服务器节点
+
+访问租户管理系统 https://192.168.201.13， 进入菜单：[Home]/租户平台/基础配置，添加3个服务器节点。
+
+![image](https://github.com/user-attachments/assets/1c262599-3b06-40e3-8947-f06aad7f95bd)
+
+按照如下参数填写，连续配置三个：
+![image](https://github.com/user-attachments/assets/f3402070-0f90-44b7-8db7-f567f8be7d32)
+
+- 编号
+- 节点名称
+- IP地址
+- 端口
+- 用户名
+- 认证类型
+- 密钥
+- 安装目录
+- 硬件配置
 
