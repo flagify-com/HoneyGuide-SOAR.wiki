@@ -153,6 +153,38 @@ k8s_namespace="hg-tenant3cluster1"
 kubectl logs -f $(kubectl get pod -n "$k8s_namespace" | grep hg-install | grep -i running | awk '{print $1}') -n "$k8s_namespace"
 ```
 
+## 查看K8S Pod信息
+
+在K8S集群服务器上执行：
+
+```bash
+[root@centos log]# k8s_namespace="hg-tenant3cluster1"
+[root@centos log]# kubectl get pod -n "$k8s_namespace"
+NAME                                               READY   STATUS              RESTARTS   AGE
+db-account-create-7lw2z                            0/1     Completed           0          43m
+hg-installer-67699d5697-qjqs2                      1/1     Running             0          46m
+shakespeare-action-d9785bb44-zqfxd                 1/1     Running             0          22m
+shakespeare-ai-6f79ff7855-hnbng                    1/1     Running             0          22m
+shakespeare-elastic-elasticsearch-coordinating-0   1/1     Running             0          31m
+shakespeare-elastic-elasticsearch-data-0           1/1     Running             0          31m
+shakespeare-elastic-elasticsearch-ingest-0         1/1     Running             0          31m
+shakespeare-elastic-elasticsearch-master-0         1/1     Running             0          31m
+shakespeare-executor-5694c4c44c-xg28x              0/1     ContainerCreating   0          2m38s
+shakespeare-java-exe-python-5958d6f75b-dkqjl       1/1     Running             0          22m
+shakespeare-kafka-0                                1/1     Running             0          34m
+shakespeare-mgmt-6d94bdd475-n68ww                  1/1     Running             0          23m
+shakespeare-mysql-0                                2/2     Running             0          45m
+shakespeare-mysql-data-init-hc64d                  0/1     Completed           0          41m
+shakespeare-nodejs-server-9fb54cf64-bb7sk          1/1     Running             0          22m
+shakespeare-openapi-78bdbf97f-q8d5v                1/1     Running             0          22m
+shakespeare-pre-55f4ff9b7f-pgh56                   1/1     Running             0          22m
+shakespeare-report-6cc7b9496b-28zz8                1/1     Running             0          22m
+shakespeare-rule-7579477b9c-cpjdj                  1/1     Running             0          22m
+shakespeare-rule-mgmt-894d6cd58-mwddw              0/1     ContainerCreating   0          2m36s
+shakespeare-static-6d85694f69-8xpr7                1/1     Running             0          22m
+shakespeare-zookeeper-0                            1/1     Running             0          35m
+```
+
 # 六、补充信息
 
 192.168.200.13的ansible脚本会通过scp将安装文件拷贝到K8S服务器master主机：192.168.200.100:/opt/hg_deploy。然后执行安装。
