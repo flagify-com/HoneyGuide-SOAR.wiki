@@ -109,4 +109,7 @@ Tips：一个租户可能会有多个集群（多个SOAR），默认创建1个�
 ![image](https://github.com/user-attachments/assets/6a774be0-3c12-487d-9598-2be7283a0a7f)
 
 # 五、部署过程
+关注三个节点服务器上的ansible进程。
+日志查看：
+tee -a /var/log/hg/install.log
 
