@@ -109,9 +109,11 @@ ssh root@192.168.201.102
 
 ![image](https://github.com/user-attachments/assets/c1773c0e-d8eb-41a3-873d-14b302783d9e)
 
+集群编号：将来会成为K8S中namespace的一部分，例如：hg-tenant3cluster1
 部署版本：选择之前创建的租户安装包版本
 部署类型：选择K8S部署
 部署平台：选择之前创建的：广州部署平台1
+
 
 Tips：一个租户可能会有多个集群（多个SOAR），默认创建1个就够用了。
 
