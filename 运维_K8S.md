@@ -73,6 +73,8 @@
 |  +------------+  |
 +------------------+
 ```
+![image](https://github.com/user-attachments/assets/7ac259d2-44bb-4a1e-a4c9-79b514183079)
+
 
 ## 总结
 
@@ -191,4 +193,17 @@ sudo systemctl status kubelet
 # 随时查看节点状态
 kubectl get nodes
 
+```
+
+## 卸载K8S集群和HoneyGuide
+在K8S master节点上执行：
+```bash
+sh /opt/shakespeare/uninstall.sh
+PLAY RECAP ***********************************
+server100                  : ok=1    changed=1    unreachable=0    failed=0   
+server101                  : ok=1    changed=1    unreachable=0    failed=0   
+server102                  : ok=1    changed=1    unreachable=0    failed=0  
+
+
+=====please exit shell for reinstall[如有需要请务必退出终端后再安装]==========
 ```
