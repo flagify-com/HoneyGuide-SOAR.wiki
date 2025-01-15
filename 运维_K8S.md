@@ -177,3 +177,18 @@ kubectl logs shakespeare-kafka-0 -n "$k8s_namespace"
 kubectl top nodes
 kubectl top pods -n "$k8s_namespace"
 ```
+
+## 重启K8S集群
+
+```bash
+# 先主节点
+sudo systemctl restart kubelet
+sudo systemctl status kubelet
+# 再重启工作节点
+sudo systemctl restart kubelet
+sudo systemctl status kubelet
+
+# 随时查看节点状态
+kubectl get nodes
+
+```
