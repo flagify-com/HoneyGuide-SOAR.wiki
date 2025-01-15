@@ -169,6 +169,21 @@ kubectl delete pod shakespeare-kafka-0 -n "$k8s_namespace"
 kubectl logs shakespeare-kafka-0 -n "$k8s_namespace"
 ```
 
+# 服务相关
+## 查看服务对应的地址和端口
+
+```bash
+kubectl get svc -n "$k8s_namespace"
+kubectl get svc -n "$k8s_namespace" | grep kafka
+```
+![image](https://github.com/user-attachments/assets/0124a6db-d8dd-4e04-a708-a0a34a73200e)
+
+列表中Nodeport类型中，30092，30093和30094这3个端口都是kafka服务端口。（因截图示例中kafka服务POD数为3）
+
+honeyguide事件接入配置kafka：shakespeare-kafka:9094
+
+外部服务连接kafka应该配置nodeport类型节点（kubectl get services -o wide查看服务对外ip）：外部ip:30092,外部ip:30093,外部ip:30094
+
 # 集群相关
 
 ## 查看集群资源信息
