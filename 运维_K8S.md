@@ -36,7 +36,11 @@ kubectl get pod -n "$k8s_namespace"
 
 ```bash
 kubectl describe pod shakespeare-kafka-0 -n "$k8s_namespace"
+```
 
+
+输出信息如下：
+```
 Name:         shakespeare-kafka-0
 Namespace:    hg-tenant3cluster1
 Priority:     0
