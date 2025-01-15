@@ -86,7 +86,6 @@
 
 这些组件和它们之间的关系构成了 Kubernetes 的核心架构，使得容器化应用的管理和编排变得高效和灵活。
 
-
 # Node相关
 ## 查看Node信息
 
@@ -167,6 +166,29 @@ kubectl delete pod shakespeare-kafka-0 -n "$k8s_namespace"
 ```bash
 # 查看Kafka容器日志
 kubectl logs shakespeare-kafka-0 -n "$k8s_namespace"
+```
+
+## 进入容器
+
+```bash
+# 先确定pod名称
+kubectl get pod -n "$k8s_namespace"|grep shakespeare-mgmt
+
+# 然后进入容器
+kubectl exec -it shakespeare-mgmt-77c76c6467-9tgm6 /bin/bash -n "$k8s_namespace"
+# 新版kubectrl为：
+kubectl exec -it -n "$k8s_namespace" shakespeare-mgmt-77c76c6467-9tgm6 -- /bin/bash
+
+```
+
+# 安装部署相关
+
+## 查看K8S安装日志
+```bash
+# 先获取安装pod的name
+kubectl get pod -n "$k8s_namespace" | grep hg-installer
+# 然后获取pod的执行安装日志
+kubectl logs hg-installer-57bf8fc946-jrnbw -n "$k8s_namespace"
 ```
 
 # 服务相关
