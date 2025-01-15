@@ -1,7 +1,5 @@
-# 查看信息
-
-## Node相关
-### 查看Node信息
+# Node相关
+## 查看Node信息
 
 ```bash
 kubectl get nodes
@@ -11,8 +9,8 @@ server101   Ready    control-plane,master,worker   6d23h   v1.23.10
 server102   Ready    worker                        6d23h   v1.23.10
 ```
 
-## Pod相关
-### 查看所有Pod信息
+# Pod相关
+## 查看所有Pod信息
 ```bash
 kubectl get pod  -A
 NAMESPACE            NAME                                                            READY   STATUS              RESTARTS         AGE
@@ -27,12 +25,12 @@ openebs              openebs-nfs-nfs-provisioner-5c6cfd4795-slz6x               
 
 另外，记住这里的记住这里的NAMESPACE，同时在环境变量中设置`k8s_namespace=hg-tenant3cluster1`
 
-### 查看指定NameSpace的Pod
+## 查看指定NameSpace的Pod
 ```bash
 kubectl get pod -n "$k8s_namespace"
 ```
 
-### 查看Pod详细信息
+## 查看Pod详细信息
 
 ```bash
 kubectl describe pod shakespeare-kafka-0 -n "$k8s_namespace"
@@ -66,13 +64,29 @@ Controlled By:  StatefulSet/shakespeare-kafka
 Containers:
 ```
 
-## 容器相关
+## 重启Pod
 
-### 查看Pod中容器的日志
+```bash
+kubectl delete pod shakespeare-kafka-0 -n "$k8s_namespace"
+
+```
+
+# 容器相关
+
+## 查看Pod中容器的日志
 
 ```bash
 # 查看Kafka容器日志
 kubectl logs shakespeare-kafka-0 -n "$k8s_namespace"
 ```
 
+# 集群相关
 
+## 查看集群资源信息
+
+确保集群中有足够的资源（CPU、内存等）来满足 Pod 的需求。可以使用以下命令查看集群资源使用情况
+
+```bash
+kubectl top nodes
+kubectl top pods -n "$k8s_namespace"
+```
