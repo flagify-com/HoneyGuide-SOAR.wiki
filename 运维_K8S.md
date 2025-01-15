@@ -244,3 +244,7 @@ server102                  : ok=1    changed=1    unreachable=0    failed=0
 
 =====please exit shell for reinstall[如有需要请务必退出终端后再安装]==========
 ```
+
+# 参考资料
+- [重启docker k8s集群起不来](https://blog.51cto.com/u_16213323/12677154)
+- [K8s集群重启与恢复-Node节点启停方式例子解析](https://blog.csdn.net/jimn2000/article/details/142734874)
