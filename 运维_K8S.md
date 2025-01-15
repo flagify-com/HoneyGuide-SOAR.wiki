@@ -1,5 +1,16 @@
 # 查看信息
 
+## Node相关
+### 查看Node信息
+
+```bash
+kubectl get nodes
+NAME        STATUS   ROLES                         AGE     VERSION
+server100   Ready    control-plane,master,worker   6d23h   v1.23.10
+server101   Ready    control-plane,master,worker   6d23h   v1.23.10
+server102   Ready    worker                        6d23h   v1.23.10
+```
+
 ## Pod相关
 ### 查看所有Pod信息
 ```bash
